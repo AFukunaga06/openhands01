@@ -59,7 +59,7 @@ if sys.platform == 'win32':
     try:
         from openhands.runtime.utils.windows_bash import WindowsPowershellSession
         from openhands.runtime.utils.windows_exceptions import DotNetMissingError
-    except (ImportError, DotNetMissingError) as err:
+    except ImportError as err:
         # Print a user-friendly error message without stack trace
         friendly_message = """
 ERROR: PowerShell and .NET SDK are required but not properly configured
@@ -972,3 +972,4 @@ class CLIRuntime(Runtime):
         """
         self._shell_stream_callback = callback
         return True
+
